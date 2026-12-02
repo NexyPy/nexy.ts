@@ -14,6 +14,23 @@ Status: this repository holds the contract and the examples. Nothing runs yet: t
 
 The frontmatter is the body of the module. The template is the value it renders. A route compiler types `props` from the file name: `[slug].nexy` gives `props.slug: string`.
 
+## More than `.nexy`
+
+A route file is only the visible part. The Python port also carries:
+
+- **Routing rules**: dynamic segments, catch-all routes, layouts, and the reserved files `notfound.nexy`, `errors.nexy`, `loading.nexy`, `forbidden.nexy` and `unauthorized.nexy`. Redirects, rewrites, response headers, base path and CORS come from the config.
+- **One tree, several view formats**: `.nexy`, `.md`, `.mdx`, `.tsx`, `.jsx`, `.vue`, `.svelte` and Solid in the same `src/routes`, with typed props, slots and layouts. This part is already TypeScript in the Python port, so the port mostly keeps it.
+- **Rendering modes**: server rendering, client rendering, islands with `client:*` hydration, ISR with `revalidate`, metadata per page, table of contents.
+- **Actions**: a form posts to a handler that validates, executes and serializes, and the same form works without JavaScript. Origin protection is part of it.
+- **Platform services**: sessions, authentication hooks, ORM and migrations, middleware, rate limits, trusted hosts, GZip and health checks.
+- **Components**: `Image`, `Link`, `Audio`, `Video`, `Form`, `Import`, `Template` and `Vite`.
+- **Operations**: the CLI (`dev`, `build`, `start`, `check`, `routes`, `format`, `test`, `new`, `init`, `add`, `migrate`, `skills`, `publish`, `telemetry`), the config settings, the sitemap and `robots.txt`, i18n, the dev toolbar, the browser error overlay and telemetry.
+- **Modules**: `nexy-auth`, `nexy-jobs`, `nexy-storage` and `nexy-mail` are separate Python packages over the project database, published on the registry.
+
+A port that compiles a page is a good start, not a port. The conformance suite has to cover each line above.
+
+The modules are the largest open question: they are Python packages, so this port needs its own, or a process boundary to the Python ones. Nothing in the contract above answers that yet.
+
 ## A page
 
 `src/routes/posts/[slug].nexy`
@@ -103,15 +120,17 @@ The route compiler, the dev server and the CLI are rewritten in TypeScript, beca
 
 1. The route compiler: `.nexy` to a module that renders the same HTML as the Python port for the same route.
 2. The dev server and the production server on Node.
-3. Islands and server rendering.
-4. Bun and Deno.
-5. A conformance suite shared with the other ports, comparing the HTML each one renders.
+3. Server rendering, islands, metadata, ISR and actions.
+4. CLI, config, i18n, sitemap, redirects, rewrites and headers.
+5. Bun and Deno.
+6. The four modules, or the boundary to the Python ones.
+7. A conformance suite shared with the other ports, comparing the HTML each one renders.
 
 ## The other ports
 
 - `nexy`: Python, the reference.
 - `nexy.rs`: Rust, with the `view!` macro.
-- `nexy.yk`: Yidika, with an HTML template.
+- `nexy.yk`: Yidika, with its native JSX-like markup.
 
 ## License
 
