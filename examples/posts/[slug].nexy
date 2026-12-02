@@ -1,0 +1,18 @@
+---
+import Comments from "@/components/Comments.tsx";
+import { notFound } from "nexy";
+import { getPost } from "@/posts";
+
+export const revalidate = 30;
+
+const { slug } = props;
+const post = await getPost(slug);
+if (!post) notFound();
+
+export const metadata = { title: post.title, description: post.excerpt };
+---
+<article>
+  <h1>{post.title}</h1>
+  <p>{post.excerpt}</p>
+  <Comments postId={post.id} client:visible />
+</article>

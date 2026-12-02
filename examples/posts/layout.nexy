@@ -1,0 +1,19 @@
+---
+import { Vite } from "nexy";
+import SiteNav from "@/components/SiteNav.tsx";
+
+const { metadata } = props;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  {metadata.html()}
+  <Vite />
+</head>
+<body>
+  <SiteNav client:load />
+  <main><slot /></main>
+</body>
+</html>
